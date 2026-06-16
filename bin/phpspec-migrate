@@ -1,0 +1,38 @@
+#!/usr/bin/env php
+<?php
+
+/*
+ * This file is part of PhpSpecMigrate, a tool to assist on the migration
+ * from phpspec <=8.* to phpspec 9.*
+ *
+ * (c) Marcello Duarte <marcello.duarte@gmail.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+use PhpSpec\Migrate\Console\Application;
+
+(static function (): void {
+    $candidates = [
+        __DIR__ . '/../vendor/autoload.php',   // installed directly
+        __DIR__ . '/../../../autoload.php',     // installed as a dependency
+    ];
+
+    foreach ($candidates as $file) {
+        if (is_file($file)) {
+            require $file;
+
+            return;
+        }
+    }
+
+    fwrite(STDERR, "Cannot locate Composer autoloader. Run `composer install` first.\n");
+    exit(1);
+})();
+
+$application = new Application('phpspec-migrate', '1.0.0');
+
+exit($application->run($argv));

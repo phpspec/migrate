@@ -1,0 +1,34 @@
+{
+    "name": "phpspec/phpspec-migrate",
+    "description": "Convert legacy phpspec specs (>=8.3, ObjectBehavior style) to phpspec 9.0 (describe/it DSL).",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Marcello Duarte",
+            "homepage": "http://marcelloduarte.net/"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-tokenizer": "*",
+        "nikic/php-parser": "^5.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpSpec\\Migrate\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PhpSpec\\Migrate\\Tests\\": "tests/"
+        }
+    },
+    "bin": ["bin/phpspec-migrate"],
+    "config": {
+        "sort-packages": true
+    }
+}
